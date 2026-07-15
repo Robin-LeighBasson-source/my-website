@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Developer Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        base: '#151312',     // Very dark espresso/almost black
+                        surface: '#24211E',  // Dark card background
+                        textmain: '#F3EFE6', // Warm off-white for main text
+                        textmuted: '#A8A29E',// Muted warm gray for secondary text
+                        accent: '#F97316',   // Vibrant orange for high contrast accents
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-base text-textmain antialiased selection:bg-accent selection:text-white relative font-sans">
+    
+    <!-- Spotlight Background that follows mouse -->
+    <div id="spotlight" class="pointer-events-none fixed inset-0 z-30 transition duration-300" style="background: radial-gradient(600px circle at 0px 0px, rgba(249, 115, 22, 0.04), transparent 80%);"></div>
+
+    <div class="mx-auto min-h-screen max-w-screen-xl px-6 py-12 md:px-12 md:py-20 lg:px-24 lg:py-0">
+        <div class="lg:flex lg:justify-between lg:gap-4">
+            
+            <!-- LEFT SIDE (Sticky Header) -->
+            <header class="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-1/2 lg:flex-col lg:justify-between lg:py-24">
+                <div>
+                    <h1 class="text-4xl font-bold tracking-tight text-textmain sm:text-5xl">John Doe</h1>
+                    <h2 class="mt-3 text-lg font-bold tracking-tight text-textmain sm:text-xl">Software Engineer</h2>
+                    <p class="mt-4 max-w-xs leading-normal text-textmuted">I build accessible, human-centered products and digital experiences.</p>
+
+                    <nav class="nav hidden lg:block" aria-label="In-page jump links">
+                        <ul class="mt-16 w-max space-y-2">
+                            <li>
+                                <a class="nav-link group flex items-center py-3" href="#about">
+                                    <span class="nav-indicator mr-4 h-px w-8 bg-textmuted transition-all duration-300 group-hover:w-16 group-hover:bg-accent group-focus-visible:w-16 group-focus-visible:bg-accent"></span>
+                                    <span class="nav-text text-xs font-bold uppercase tracking-widest text-textmuted transition-colors duration-300 group-hover:text-textmain group-focus-visible:text-textmain">About</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link group flex items-center py-3" href="#experience">
+                                    <span class="nav-indicator mr-4 h-px w-8 bg-textmuted transition-all duration-300 group-hover:w-16 group-hover:bg-accent group-focus-visible:w-16 group-focus-visible:bg-accent"></span>
+                                    <span class="nav-text text-xs font-bold uppercase tracking-widest text-textmuted transition-colors duration-300 group-hover:text-textmain group-focus-visible:text-textmain">Experience</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link group flex items-center py-3" href="#projects">
+                                    <span class="nav-indicator mr-4 h-px w-8 bg-textmuted transition-all duration-300 group-hover:w-16 group-hover:bg-accent group-focus-visible:w-16 group-focus-visible:bg-accent"></span>
+                                    <span class="nav-text text-xs font-bold uppercase tracking-widest text-textmuted transition-colors duration-300 group-hover:text-textmain group-focus-visible:text-textmain">Projects</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link group flex items-center py-3" href="#contact">
+                                    <span class="nav-indicator mr-4 h-px w-8 bg-textmuted transition-all duration-300 group-hover:w-16 group-hover:bg-accent group-focus-visible:w-16 group-focus-visible:bg-accent"></span>
+                                    <span class="nav-text text-xs font-bold uppercase tracking-widest text-textmuted transition-colors duration-300 group-hover:text-textmain group-focus-visible:text-textmain">Contact</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <ul class="ml-1 mt-8 flex items-center gap-5 sm:mt-14 lg:mt-0" aria-label="Social media">
+                    <li><a href="#" class="block text-textmuted hover:text-textmain transition-colors"><i class="fab fa-github text-2xl"></i></a></li>
+                    <li><a href="#" class="block text-textmuted hover:text-textmain transition-colors"><i class="fab fa-linkedin text-2xl"></i></a></li>
+                    <li><a href="#" class="block text-textmuted hover:text-textmain transition-colors"><i class="fab fa-twitter text-2xl"></i></a></li>
+                </ul>
+            </header>
+
+            <!-- RIGHT SIDE (Scrollable Content) -->
+            <main class="pt-24 lg:w-1/2 lg:py-24">
+                
+                <!-- About Section -->
+                <section id="about" class="page-section transition-opacity duration-300 opacity-100 block">
+                    <h2 class="text-2xl font-bold tracking-tight text-textmain mb-8 lg:hidden">About</h2>
+                    <div class="text-textmuted leading-relaxed space-y-4">
+                        <p>
+                            Hello! My name is John and I enjoy creating things that live on the internet. My interest in web development started back in 2018 when I decided to try editing custom Tumblr themes — turns out hacking together a custom reblog button taught me a lot about HTML & CSS!
+                        </p>
+                        <p>
+                            Fast-forward to today, and I've had the privilege of working at an advertising agency, a start-up, a huge corporation, and a student-led design studio. My main focus these days is building accessible, inclusive products and digital experiences for a variety of clients.
+                        </p>
+                    </div>
+                </section>
+                
+                <!-- Experience Section -->
+                <section id="experience" class="page-section transition-opacity duration-300 opacity-0 hidden">
+                    <h2 class="text-2xl font-bold tracking-tight text-textmain mb-8 lg:hidden">Experience</h2>
+                    
+                    <div class="group/list space-y-12">
+                        <!-- Experience Item 1 -->
+                        <div class="group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+                            <div class="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition duration-300 lg:-inset-x-6 lg:block lg:group-hover:bg-surface/80 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] lg:group-hover:drop-shadow-sm"></div>
+                            <header class="z-10 mb-2 mt-1 text-xs font-bold uppercase tracking-wide text-textmuted sm:col-span-2">2021 — Present</header>
+                            <div class="z-10 sm:col-span-6">
+                                <h3 class="font-bold leading-snug text-textmain">
+                                    <a class="inline-flex items-baseline font-bold leading-tight text-textmain hover:text-accent focus-visible:text-accent group/link text-base" href="#">
+                                        <span class="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block"></span>
+                                        Senior Software Engineer <span class="mx-1 text-textmuted">·</span> TechCorp
+                                        <i class="fas fa-arrow-right ml-1 inline-block h-3 w-3 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 -rotate-45 translate-y-px text-accent"></i>
+                                    </a>
+                                </h3>
+                                <p class="mt-2 text-sm leading-normal text-textmuted">Write modern, performant, maintainable code for a diverse array of client and internal projects. Communicate with multi-disciplinary teams of engineers, designers, producers, and clients.</p>
+                                <ul class="mt-2 flex flex-wrap" aria-label="Technologies used">
+                                    <li class="mr-1.5 mt-2"><div class="flex items-center rounded-full bg-accent/10 px-3 py-1 text-xs font-bold leading-5 text-accent">React</div></li>
+                                    <li class="mr-1.5 mt-2"><div class="flex items-center rounded-full bg-accent/10 px-3 py-1 text-xs font-bold leading-5 text-accent">TypeScript</div></li>
+                                    <li class="mr-1.5 mt-2"><div class="flex items-center rounded-full bg-accent/10 px-3 py-1 text-xs font-bold leading-5 text-accent">Node.js</div></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Experience Item 2 -->
+                        <div class="group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+                            <div class="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition duration-300 lg:-inset-x-6 lg:block lg:group-hover:bg-surface/80 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] lg:group-hover:drop-shadow-sm"></div>
+                            <header class="z-10 mb-2 mt-1 text-xs font-bold uppercase tracking-wide text-textmuted sm:col-span-2">2018 — 2021</header>
+                            <div class="z-10 sm:col-span-6">
+                                <h3 class="font-bold leading-snug text-textmain">
+                                    <a class="inline-flex items-baseline font-bold leading-tight text-textmain hover:text-accent focus-visible:text-accent group/link text-base" href="#">
+                                        <span class="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block"></span>
+                                        Software Engineer <span class="mx-1 text-textmuted">·</span> StartUp Inc
+                                        <i class="fas fa-arrow-right ml-1 inline-block h-3 w-3 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 -rotate-45 translate-y-px text-accent"></i>
+                                    </a>
+                                </h3>
+                                <p class="mt-2 text-sm leading-normal text-textmuted">Developed and maintained code for in-house and client websites primarily using HTML, CSS, Sass, JavaScript, and jQuery. Manually tested sites in various browsers to ensure responsiveness.</p>
+                                <ul class="mt-2 flex flex-wrap" aria-label="Technologies used">
+                                    <li class="mr-1.5 mt-2"><div class="flex items-center rounded-full bg-accent/10 px-3 py-1 text-xs font-bold leading-5 text-accent">JavaScript</div></li>
+                                    <li class="mr-1.5 mt-2"><div class="flex items-center rounded-full bg-accent/10 px-3 py-1 text-xs font-bold leading-5 text-accent">Sass</div></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Projects Section -->
+                <section id="projects" class="page-section transition-opacity duration-300 opacity-0 hidden">
+                    <h2 class="text-2xl font-bold tracking-tight text-textmain mb-8 lg:hidden">Projects</h2>
+                    
+                    <div class="group/list space-y-12">
+                        <!-- Project 1 -->
+                        <div class="group relative grid gap-4 pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+                            <div class="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition duration-300 lg:-inset-x-6 lg:block lg:group-hover:bg-surface/80 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] lg:group-hover:drop-shadow-sm"></div>
+                            <div class="z-10 sm:col-span-2 sm:order-1 order-2 mt-2">
+                                <img src="https://placehold.co/400x250/24211E/A8A29E?text=Project+1" alt="E-Commerce Dashboard" class="rounded border-2 border-textmain/10 transition group-hover:border-accent/30 sm:order-1 sm:col-span-2 sm:translate-y-1">
+                            </div>
+                            <div class="z-10 sm:col-span-6 sm:order-2 order-1">
+                                <h3 class="font-bold leading-snug text-textmain">
+                                    <a class="inline-flex items-baseline font-bold leading-tight text-textmain hover:text-accent focus-visible:text-accent group/link text-base" href="#">
+                                        <span class="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block"></span>
+                                        E-Commerce Dashboard
+                                        <i class="fas fa-arrow-right ml-1 inline-block h-3 w-3 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 -rotate-45 translate-y-px text-accent"></i>
+                                    </a>
+                                </h3>
+                                <p class="mt-2 text-sm leading-normal text-textmuted">A responsive admin dashboard for managing products, viewing sales analytics, and processing orders built with modern front-end frameworks.</p>
+                            </div>
+                        </div>
+
+                        <!-- Project 2 -->
+                        <div class="group relative grid gap-4 pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+                            <div class="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition duration-300 lg:-inset-x-6 lg:block lg:group-hover:bg-surface/80 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] lg:group-hover:drop-shadow-sm"></div>
+                            <div class="z-10 sm:col-span-2 sm:order-1 order-2 mt-2">
+                                <img src="https://placehold.co/400x250/24211E/A8A29E?text=Project+2" alt="Task Manager" class="rounded border-2 border-textmain/10 transition group-hover:border-accent/30 sm:order-1 sm:col-span-2 sm:translate-y-1">
+                            </div>
+                            <div class="z-10 sm:col-span-6 sm:order-2 order-1">
+                                <h3 class="font-bold leading-snug text-textmain">
+                                    <a class="inline-flex items-baseline font-bold leading-tight text-textmain hover:text-accent focus-visible:text-accent group/link text-base" href="#">
+                                        <span class="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block"></span>
+                                        Task Management App
+                                        <i class="fas fa-arrow-right ml-1 inline-block h-3 w-3 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 -rotate-45 translate-y-px text-accent"></i>
+                                    </a>
+                                </h3>
+                                <p class="mt-2 text-sm leading-normal text-textmuted">A full-stack kanban board application allowing users to create, organize, and track tasks collaboratively.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Contact Section -->
+                <section id="contact" class="page-section transition-opacity duration-300 opacity-0 hidden">
+                    <div class="group/list space-y-8 text-left">
+                        <h2 class="text-3xl font-bold tracking-tight text-textmain sm:text-4xl mb-4">Get In Touch</h2>
+                        <p class="text-textmuted text-sm md:text-base leading-relaxed mb-8 max-w-md">
+                            Although I'm not currently looking for any new opportunities, my inbox is always open. Whether you have a question or just want to say hi, I'll try my best to get back to you!
+                        </p>
+                        <a href="mailto:hello@example.com" class="inline-flex items-center justify-center bg-accent text-white font-bold py-3 px-8 rounded hover:bg-accent/90 transition duration-300 ease-in-out hover:-translate-y-1 shadow-lg shadow-accent/20">
+                            Say Hello <i class="fas fa-paper-plane ml-3"></i>
+                        </a>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Mouse Spotlight Effect
+            const spotlight = document.getElementById('spotlight');
+            document.addEventListener('mousemove', (e) => {
+                // Ensure spotlight follows the cursor smoothly
+                if (spotlight) {
+                    spotlight.style.background = `radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, rgba(249, 115, 22, 0.04), transparent 80%)`;
+                }
+            });
+
+            // 2. Page Navigation Logic (Single Page Application)
+            let isTransitioning = false;
+
+            function navigate(pageId) {
+                if (isTransitioning) return;
+                
+                const target = document.getElementById(pageId);
+                if (!target || (!target.classList.contains('hidden') && target.classList.contains('opacity-100'))) return;
+
+                isTransitioning = true;
+                
+                // Update URL quietly
+                history.pushState(null, null, `#${pageId}`);
+
+                const pages = document.querySelectorAll('.page-section');
+                const navLinks = document.querySelectorAll('.nav-link');
+
+                // Update Left Navigation UI
+                navLinks.forEach(link => {
+                    const indicator = link.querySelector('.nav-indicator');
+                    const text = link.querySelector('.nav-text');
+                    
+                    if (link.getAttribute('href') === `#${pageId}`) {
+                        indicator.classList.add('w-16', 'bg-accent');
+                        indicator.classList.remove('w-8', 'bg-textmuted');
+                        text.classList.add('text-textmain');
+                        text.classList.remove('text-textmuted');
+                    } else {
+                        indicator.classList.remove('w-16', 'bg-accent');
+                        indicator.classList.add('w-8', 'bg-textmuted');
+                        text.classList.remove('text-textmain');
+                        text.classList.add('text-textmuted');
+                    }
+                });
+
+                // Fade out current page
+                let activePage = null;
+                pages.forEach(page => {
+                    if (!page.classList.contains('hidden')) {
+                        activePage = page;
+                    }
+                });
+
+                if (activePage && activePage !== target) {
+                    activePage.classList.remove('opacity-100');
+                    activePage.classList.add('opacity-0');
+                    
+                    setTimeout(() => {
+                        activePage.classList.add('hidden');
+                        showNewPage(target);
+                    }, 300); // Matches Tailwind transition duration
+                } else {
+                    showNewPage(target);
+                }
+
+                function showNewPage(targetPage) {
+                    targetPage.classList.remove('hidden');
+                    // Small delay to allow 'display:block' to render before animating opacity
+                    setTimeout(() => {
+                        targetPage.classList.remove('opacity-0');
+                        targetPage.classList.add('opacity-100');
+                        isTransitioning = false;
+                        
+                        // Scroll to top of content on mobile devices
+                        if(window.innerWidth < 1024) {
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }
+                    }, 50);
+                }
+            }
+
+            // Handle Nav Clicks natively via Javascript instead of anchor jumps
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href').substring(1);
+                    navigate(targetId);
+                });
+            });
+
+            // Initialize router on first load
+            const hash = window.location.hash.replace('#', '') || 'about';
+            
+            // Set initial UI state immediately without animation lag
+            document.querySelectorAll('.page-section').forEach(page => {
+                if(page.id === hash) {
+                    page.classList.remove('hidden', 'opacity-0');
+                    page.classList.add('opacity-100');
+                } else {
+                    page.classList.add('hidden', 'opacity-0');
+                    page.classList.remove('opacity-100');
+                }
+            });
+            
+            // Trigger nav update to set active bar
+            navigate(hash);
+        });
+    </script>
+</body>
+</html>
