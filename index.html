@@ -3,95 +3,144 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Software Developer Portfolio</title>
+    <title>Robin-Leigh Basson | Software Developer</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <script>
         tailwind.config = {
-            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
                     },
                     colors: {
-                        base: '#151312',     // Very dark espresso/almost black
-                        surface: '#24211E',  // Dark card background
-                        textmain: '#F3EFE6', // Warm off-white for main text
-                        textmuted: '#A8A29E',// Muted warm gray for secondary text
-                        accent: '#F97316',   // Vibrant orange for high contrast accents
+                        // Deep midnight slate palette
+                        bgbase: '#020617', 
+                        surface: 'rgba(30, 41, 59, 0.5)', // Transparent slate for glass effect
+                        surfacelight: 'rgba(30, 41, 59, 0.8)',
+                        textmain: '#f8fafc',
+                        textmuted: '#94a3b8',
+                        accent: '#38bdf8', // Vibrant Cyan/Blue
+                        accent2: '#818cf8', // Indigo/Purple for gradients
                     },
                     animation: {
-                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'blob': 'blob 10s infinite',
                     },
                     keyframes: {
-                        fadeInUp: {
-                            '0%': { opacity: '0', transform: 'translateY(20px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
                         }
                     }
                 }
             }
         }
     </script>
+    <style>
+        body {
+            background-color: #020617;
+            color: #f8fafc;
+        }
+        
+        /* Hide scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569; 
+        }
+
+        /* Scroll Reveal Utility Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glassmorphism Utilities */
+        .glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+    </style>
 </head>
-<body class="bg-base text-textmain antialiased selection:bg-accent selection:text-white relative font-sans">
+<body class="antialiased selection:bg-accent selection:text-white relative font-sans overflow-x-hidden">
     
-    <!-- Spotlight Background that follows mouse -->
-    <div id="spotlight" class="pointer-events-none fixed inset-0 z-30 transition duration-300" style="background: radial-gradient(600px circle at 0px 0px, rgba(249, 115, 22, 0.04), transparent 80%);"></div>
+    <!-- Ambient Background -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute top-[-10%] left-[-10%] w-[40rem] h-[40rem] bg-accent/20 rounded-full blur-[120px] mix-blend-screen animate-blob"></div>
+        <div class="absolute top-[20%] right-[-10%] w-[35rem] h-[35rem] bg-accent2/20 rounded-full blur-[120px] mix-blend-screen animate-blob" style="animation-delay: 2s;"></div>
+        <div class="absolute bottom-[-20%] left-[20%] w-[40rem] h-[40rem] bg-blue-900/30 rounded-full blur-[120px] mix-blend-screen animate-blob" style="animation-delay: 4s;"></div>
+    </div>
 
-    <div class="mx-auto min-h-screen max-w-screen-xl px-6 py-12 md:px-12 md:py-20 lg:px-24 lg:py-0">
-        <div class="lg:flex lg:justify-between lg:gap-4">
-            
-            <!-- LEFT SIDE (Sticky Header) -->
-            <header class="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-1/2 lg:flex-col lg:justify-between lg:py-24">
-                <div>
-                    <h1 class="text-4xl font-bold tracking-tight text-textmain sm:text-5xl">Robin-Leigh Basson</h1>
-                    <h2 class="mt-3 text-lg font-bold tracking-tight text-textmain sm:text-xl">IT Student & Aspiring Software Developer</h2>
-                    <p class="mt-4 max-w-xs leading-normal text-textmuted">I am an Information Technology student passionate about building high-quality software solutions.</p>
+    <!-- Floating Navigation -->
+    <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 glass rounded-full px-6 py-3 shadow-2xl transition-all duration-300">
+        <ul class="flex items-center gap-6 text-sm font-semibold tracking-wide text-textmuted">
+            <li><a href="#home" class="hover:text-textmain transition-colors">Home</a></li>
+            <li><a href="#about" class="hover:text-textmain transition-colors">About</a></li>
+            <li><a href="#projects" class="hover:text-textmain transition-colors">Projects</a></li>
+            <li><a href="#contact" class="hover:text-accent transition-colors">Contact</a></li>
+        </ul>
+    </nav>
 
-                    <nav class="nav hidden lg:block" aria-label="In-page jump links">
-                        <ul class="mt-16 w-max space-y-2">
-                            <li>
-                                <a class="nav-link group flex items-center py-3" href="#about">
-                                    <span class="nav-indicator mr-4 h-px w-8 bg-textmuted transition-all duration-300 group-hover:w-16 group-hover:bg-accent group-focus-visible:w-16 group-focus-visible:bg-accent"></span>
-                                    <span class="nav-text text-xs font-bold uppercase tracking-widest text-textmuted transition-colors duration-300 group-hover:text-textmain group-focus-visible:text-textmain">About</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="nav-link group flex items-center py-3" href="#projects">
-                                    <span class="nav-indicator mr-4 h-px w-8 bg-textmuted transition-all duration-300 group-hover:w-16 group-hover:bg-accent group-focus-visible:w-16 group-focus-visible:bg-accent"></span>
-                                    <span class="nav-text text-xs font-bold uppercase tracking-widest text-textmuted transition-colors duration-300 group-hover:text-textmain group-focus-visible:text-textmain">Projects</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="nav-link group flex items-center py-3" href="#contact">
-                                    <span class="nav-indicator mr-4 h-px w-8 bg-textmuted transition-all duration-300 group-hover:w-16 group-hover:bg-accent group-focus-visible:w-16 group-focus-visible:bg-accent"></span>
-                                    <span class="nav-text text-xs font-bold uppercase tracking-widest text-textmuted transition-colors duration-300 group-hover:text-textmain group-focus-visible:text-textmain">Contact</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </nav>
-                </div>
-
-                <ul class="ml-1 mt-8 flex items-center gap-5 sm:mt-14 lg:mt-0" aria-label="Social media">
-                    <li><a href="https://github.com/Robin-LeighBasson-source" target="_blank" rel="noopener noreferrer" class="block text-textmuted hover:text-textmain transition-colors" aria-label="GitHub"><i class="fab fa-github text-2xl"></i></a></li>
-                    <li><a href="https://www.linkedin.com/in/robin-leigh-basson-447b98361/" target="_blank" rel="noopener noreferrer" class="block text-textmuted hover:text-textmain transition-colors" aria-label="LinkedIn"><i class="fab fa-linkedin text-2xl"></i></a></li>
-                </ul>
-            </header>
-
-            <!-- RIGHT SIDE (Scrollable Content) -->
-            <main class="pt-24 lg:w-1/2 lg:py-24">
+    <div class="relative z-10 mx-auto max-w-screen-lg px-6 md:px-12">
+        
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen flex flex-col justify-center pt-20 pb-10">
+            <div class="reveal">
+                <p class="text-accent font-bold tracking-widest uppercase mb-4 text-sm md:text-base">Hi, my name is</p>
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-textmain mb-2">
+                    Robin-Leigh<br/>Basson.
+                </h1>
+                <h2 class="text-3xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-textmuted to-slate-600 mb-8 mt-2">
+                    I build things for the web.
+                </h2>
+                <p class="max-w-xl text-textmuted text-lg md:text-xl leading-relaxed mb-10">
+                    I am an Information Technology student and aspiring software developer based in Cape Town, specializing in building high-quality, scalable applications.
+                </p>
                 
-                <!-- About Section -->
-                <section id="about" class="page-section transition-opacity duration-300 opacity-100 block">
-                    <h2 class="text-2xl font-bold tracking-tight text-textmain mb-8 lg:hidden">About</h2>
-                    <div class="text-textmuted leading-relaxed space-y-4">
+                <div class="flex items-center gap-6">
+                    <a href="#projects" class="group relative inline-flex items-center justify-center px-8 py-3.5 text-base font-bold text-white transition-all duration-200 bg-accent border border-transparent rounded-lg hover:bg-accent/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent focus:ring-offset-bgbase shadow-[0_0_20px_rgba(56,189,248,0.3)] hover:shadow-[0_0_30px_rgba(56,189,248,0.5)] hover:-translate-y-1">
+                        View My Work
+                    </a>
+                    <div class="flex gap-5 text-2xl text-textmuted">
+                        <a href="https://github.com/Robin-LeighBasson-source" target="_blank" class="hover:text-textmain transition-all hover:-translate-y-1"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/robin-leigh-basson-447b98361/" target="_blank" class="hover:text-[#0a66c2] transition-all hover:-translate-y-1"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 border-t border-white/5">
+            <div class="reveal">
+                <div class="flex items-center gap-4 mb-10">
+                    <h2 class="text-3xl md:text-4xl font-bold text-textmain">About Me</h2>
+                    <div class="h-px bg-white/10 flex-grow"></div>
+                </div>
+                
+                <div class="grid md:grid-cols-5 gap-12 items-start">
+                    <div class="md:col-span-3 text-textmuted leading-relaxed space-y-6 text-lg">
                         <p>
                             I am a motivated and forward-thinking Information Technology student with a strong academic foundation and a clear career direction in software development. I am passionate about building high-quality solutions and continuously strengthening my technical skills.
                         </p>
@@ -102,313 +151,268 @@
                             I am eager to join the working world to apply my academic knowledge in a real-world environment, learn from experienced engineers, and contribute to meaningful client-focused solutions. My goal is to grow into a well-rounded developer who writes clean, maintainable code and actively contributes to a high-performance team.
                         </p>
                     </div>
-                </section>
-
-                <!-- Projects Section -->
-                <section id="projects" class="page-section transition-opacity duration-300 opacity-0 hidden">
-                    <h2 class="text-2xl font-bold tracking-tight text-textmain mb-8 lg:hidden">Projects</h2>
                     
-                    <div class="group/list space-y-12">
-                        <!-- Project 1 -->
-                        <div class="project-trigger group relative grid gap-4 pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50 cursor-pointer" data-project="1">
-                            <div class="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition duration-300 lg:-inset-x-6 lg:block lg:group-hover:bg-surface/80 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] lg:group-hover:drop-shadow-sm"></div>
-                            <div class="z-10 sm:col-span-2 sm:order-1 order-2 mt-2">
-                                <img src="https://placehold.co/400x250/24211E/A8A29E?text=Risk+Analytics" alt="Student Risk Analytics" class="rounded border-2 border-textmain/10 transition group-hover:border-accent/30 sm:order-1 sm:col-span-2 sm:translate-y-1">
-                            </div>
-                            <div class="z-10 sm:col-span-6 sm:order-2 order-1">
-                                <h3 class="font-bold leading-snug text-textmain">
-                                    <span class="inline-flex items-baseline font-bold leading-tight text-textmain group-hover:text-accent focus-visible:text-accent group/link text-base">
-                                        <span class="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block"></span>
-                                        Student Risk Analytics Portal
-                                        <i class="fas fa-arrow-right ml-1 inline-block h-3 w-3 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 -rotate-45 translate-y-px text-accent"></i>
-                                    </span>
-                                </h3>
-                                <p class="mt-2 text-sm leading-normal text-textmuted">A secure React application integrating Power BI dashboards to monitor user success and risk metrics with role-based access.</p>
-                            </div>
-                        </div>
-
-                        <!-- Project 2 -->
-                        <div class="project-trigger group relative grid gap-4 pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50 cursor-pointer" data-project="2">
-                            <div class="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition duration-300 lg:-inset-x-6 lg:block lg:group-hover:bg-surface/80 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] lg:group-hover:drop-shadow-sm"></div>
-                            <div class="z-10 sm:col-span-2 sm:order-1 order-2 mt-2">
-                                <img src="https://placehold.co/400x250/24211E/A8A29E?text=Student+System" alt="Student Management System" class="rounded border-2 border-textmain/10 transition group-hover:border-accent/30 sm:order-1 sm:col-span-2 sm:translate-y-1">
-                            </div>
-                            <div class="z-10 sm:col-span-6 sm:order-2 order-1">
-                                <h3 class="font-bold leading-snug text-textmain">
-                                    <span class="inline-flex items-baseline font-bold leading-tight text-textmain group-hover:text-accent focus-visible:text-accent group/link text-base">
-                                        <span class="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block"></span>
-                                        Student Management System
-                                        <i class="fas fa-arrow-right ml-1 inline-block h-3 w-3 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 -rotate-45 translate-y-px text-accent"></i>
-                                    </span>
-                                </h3>
-                                <p class="mt-2 text-sm leading-normal text-textmuted">A full CRUD application built with object-oriented principles to manage student records, marks, and performance data.</p>
-                            </div>
-                        </div>
-                        
-                        <!-- Project 3 -->
-                        <div class="project-trigger group relative grid gap-4 pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50 cursor-pointer" data-project="3">
-                            <div class="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition duration-300 lg:-inset-x-6 lg:block lg:group-hover:bg-surface/80 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] lg:group-hover:drop-shadow-sm"></div>
-                            <div class="z-10 sm:col-span-2 sm:order-1 order-2 mt-2">
-                                <img src="https://placehold.co/400x250/24211E/A8A29E?text=Events+App" alt="Smart Events System" class="rounded border-2 border-textmain/10 transition group-hover:border-accent/30 sm:order-1 sm:col-span-2 sm:translate-y-1">
-                            </div>
-                            <div class="z-10 sm:col-span-6 sm:order-2 order-1">
-                                <h3 class="font-bold leading-snug text-textmain">
-                                    <span class="inline-flex items-baseline font-bold leading-tight text-textmain group-hover:text-accent focus-visible:text-accent group/link text-base">
-                                        <span class="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block"></span>
-                                        Smart Events Management System
-                                        <i class="fas fa-arrow-right ml-1 inline-block h-3 w-3 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 -rotate-45 translate-y-px text-accent"></i>
-                                    </span>
-                                </h3>
-                                <p class="mt-2 text-sm leading-normal text-textmuted">A modern, full-stack web application allowing users to browse, book, and manage events with comprehensive admin tools.</p>
-                            </div>
-                        </div>
-                        
-                        <!-- Project 4 -->
-                        <div class="project-trigger group relative grid gap-4 pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50 cursor-pointer" data-project="4">
-                            <div class="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition duration-300 lg:-inset-x-6 lg:block lg:group-hover:bg-surface/80 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] lg:group-hover:drop-shadow-sm"></div>
-                            <div class="z-10 sm:col-span-2 sm:order-1 order-2 mt-2">
-                                <img src="https://placehold.co/400x250/24211E/A8A29E?text=Inventory+System" alt="Cleaning Inventory System" class="rounded border-2 border-textmain/10 transition group-hover:border-accent/30 sm:order-1 sm:col-span-2 sm:translate-y-1">
-                            </div>
-                            <div class="z-10 sm:col-span-6 sm:order-2 order-1">
-                                <h3 class="font-bold leading-snug text-textmain">
-                                    <span class="inline-flex items-baseline font-bold leading-tight text-textmain group-hover:text-accent focus-visible:text-accent group/link text-base">
-                                        <span class="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block"></span>
-                                        Cleaning Inventory System
-                                        <i class="fas fa-arrow-right ml-1 inline-block h-3 w-3 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 -rotate-45 translate-y-px text-accent"></i>
-                                    </span>
-                                </h3>
-                                <p class="mt-2 text-sm leading-normal text-textmuted">A full-stack Java Swing desktop application with a PostgreSQL backend, featuring secure authentication and real-time analytics.</p>
-                            </div>
-                        </div>
-                        
-                        <!-- Project 5 -->
-                        <div class="project-trigger group relative grid gap-4 pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50 cursor-pointer" data-project="5">
-                            <div class="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition duration-300 lg:-inset-x-6 lg:block lg:group-hover:bg-surface/80 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] lg:group-hover:drop-shadow-sm"></div>
-                            <div class="z-10 sm:col-span-2 sm:order-1 order-2 mt-2">
-                                <img src="https://placehold.co/400x250/24211E/A8A29E?text=Retail+Analytics" alt="RetailX SA Analytics" class="rounded border-2 border-textmain/10 transition group-hover:border-accent/30 sm:order-1 sm:col-span-2 sm:translate-y-1">
-                            </div>
-                            <div class="z-10 sm:col-span-6 sm:order-2 order-1">
-                                <h3 class="font-bold leading-snug text-textmain">
-                                    <span class="inline-flex items-baseline font-bold leading-tight text-textmain group-hover:text-accent focus-visible:text-accent group/link text-base">
-                                        <span class="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block"></span>
-                                        RetailX SA Analytics Solution
-                                        <i class="fas fa-arrow-right ml-1 inline-block h-3 w-3 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 -rotate-45 translate-y-px text-accent"></i>
-                                    </span>
-                                </h3>
-                                <p class="mt-2 text-sm leading-normal text-textmuted">An automated data pipeline and Power BI star schema designed to extract, clean, and model complex retail datasets.</p>
-                            </div>
-                        </div>
-
-                    </div>
-                </section>
-
-                <!-- Contact Section -->
-                <section id="contact" class="page-section transition-opacity duration-300 opacity-0 hidden">
-                    <div class="group/list space-y-8 text-left">
-                        <h2 class="text-3xl font-bold tracking-tight text-textmain sm:text-4xl mb-6">Get In Touch</h2>
-                        <p class="text-textmuted text-sm md:text-base leading-relaxed max-w-md">
-                            I am currently seeking internships and developer roles where I can apply my skills and contribute to meaningful projects. My inbox is always open, so whether you have an opportunity or just want to connect, feel free to reach out!
-                        </p>
-                        
-                        <ul class="space-y-4 text-textmuted text-sm md:text-base mb-8">
-                            <li class="flex items-center">
-                                <i class="fas fa-map-marker-alt w-6 text-accent text-lg mr-3"></i>
-                                <span>Cape Town, South Africa</span>
-                            </li>
-                            <li class="flex items-center">
-                                <i class="fas fa-envelope w-6 text-accent text-lg mr-3"></i>
-                                <a href="mailto:robin_leigh.basson@outlook.com" class="hover:text-accent transition-colors">robin_leigh.basson@outlook.com</a>
-                            </li>
-                            <li class="flex items-center">
-                                <i class="fas fa-phone-alt w-6 text-accent text-lg mr-3"></i>
-                                <a href="tel:+27824823437" class="hover:text-accent transition-colors">+27 82 482 3437</a>
-                            </li>
-                        </ul>
-
-                        <div class="pt-4">
-                            <a href="mailto:robin_leigh.basson@outlook.com" class="inline-flex items-center justify-center bg-accent text-white font-bold py-3 px-8 rounded hover:bg-accent/90 transition duration-300 ease-in-out hover:-translate-y-1 shadow-lg shadow-accent/20">
-                                Say Hello <i class="fas fa-paper-plane ml-3"></i>
-                            </a>
+                    <div class="md:col-span-2 glass p-8 rounded-2xl relative group">
+                        <!-- Decorative corner gradient -->
+                        <div class="absolute -top-px -right-px w-24 h-24 bg-gradient-to-bl from-accent2/40 to-transparent rounded-tr-2xl z-0"></div>
+                        <div class="relative z-10">
+                            <h3 class="text-xl font-bold text-textmain mb-4"><i class="fas fa-terminal text-accent mr-2"></i> Technical Focus</h3>
+                            <ul class="space-y-3 text-textmuted">
+                                <li class="flex items-center gap-3"><i class="fas fa-check-circle text-accent2 text-sm"></i> Full-Stack Web Development</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check-circle text-accent2 text-sm"></i> Object-Oriented Programming</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check-circle text-accent2 text-sm"></i> Data Analytics & Pipelines</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check-circle text-accent2 text-sm"></i> Database Management</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check-circle text-accent2 text-sm"></i> Responsive UI/UX Design</li>
+                            </ul>
                         </div>
                     </div>
-                </section>
+                </div>
+            </div>
+        </section>
 
-            </main>
-        </div>
+        <!-- Projects Section -->
+        <section id="projects" class="py-24 border-t border-white/5">
+            <div class="reveal mb-12">
+                <div class="flex items-center gap-4">
+                    <h2 class="text-3xl md:text-4xl font-bold text-textmain">Featured Projects</h2>
+                    <div class="h-px bg-white/10 flex-grow"></div>
+                </div>
+            </div>
+
+            <!-- Project Grid -->
+            <div class="grid md:grid-cols-2 gap-6 md:gap-8">
+                
+                <!-- Project 1 -->
+                <div class="project-trigger reveal glass rounded-2xl overflow-hidden group cursor-pointer border border-white/5 hover:border-accent/40 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(56,189,248,0.15)] flex flex-col h-full" data-project="1">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-bgbase to-transparent z-10"></div>
+                        <img src="https://placehold.co/800x400/1e293b/94a3b8?text=Risk+Analytics" alt="Project Image" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 md:p-8 flex-grow flex flex-col relative z-20 -mt-12">
+                        <div class="flex justify-between items-end mb-4">
+                            <i class="fas fa-chart-line text-3xl text-accent"></i>
+                            <i class="fas fa-arrow-up-right-from-square text-textmuted group-hover:text-accent transition-colors"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-textmain mb-3 group-hover:text-accent transition-colors">Student Risk Analytics Portal</h3>
+                        <p class="text-textmuted text-sm leading-relaxed mb-6 flex-grow">A secure React application integrating Power BI dashboards to monitor user success and risk metrics with role-based access.</p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-accent/10 text-accent border border-accent/20">React</span>
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-accent/10 text-accent border border-accent/20">Power BI</span>
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-accent/10 text-accent border border-accent/20">Vercel</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-trigger reveal glass rounded-2xl overflow-hidden group cursor-pointer border border-white/5 hover:border-accent/40 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(56,189,248,0.15)] flex flex-col h-full" data-project="2" style="transition-delay: 100ms;">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-bgbase to-transparent z-10"></div>
+                        <img src="https://placehold.co/800x400/1e293b/94a3b8?text=Student+System" alt="Project Image" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 md:p-8 flex-grow flex flex-col relative z-20 -mt-12">
+                        <div class="flex justify-between items-end mb-4">
+                            <i class="fas fa-users-cog text-3xl text-accent2"></i>
+                            <i class="fas fa-arrow-up-right-from-square text-textmuted group-hover:text-accent transition-colors"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-textmain mb-3 group-hover:text-accent transition-colors">Student Management System</h3>
+                        <p class="text-textmuted text-sm leading-relaxed mb-6 flex-grow">A full CRUD application built with strict object-oriented programming principles to manage student records, marks, and performance data.</p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-accent2/10 text-accent2 border border-accent2/20">OOP</span>
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-accent2/10 text-accent2 border border-accent2/20">CRUD</span>
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-accent2/10 text-accent2 border border-accent2/20">Databases</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-trigger reveal glass rounded-2xl overflow-hidden group cursor-pointer border border-white/5 hover:border-accent/40 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(56,189,248,0.15)] flex flex-col h-full" data-project="3">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-bgbase to-transparent z-10"></div>
+                        <img src="https://placehold.co/800x400/1e293b/94a3b8?text=Events+Platform" alt="Project Image" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 md:p-8 flex-grow flex flex-col relative z-20 -mt-12">
+                        <div class="flex justify-between items-end mb-4">
+                            <i class="far fa-calendar-check text-3xl text-green-400"></i>
+                            <i class="fas fa-arrow-up-right-from-square text-textmuted group-hover:text-accent transition-colors"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-textmain mb-3 group-hover:text-accent transition-colors">Smart Events System</h3>
+                        <p class="text-textmuted text-sm leading-relaxed mb-6 flex-grow">A modern, full-stack web application allowing users to browse, book, and manage events with comprehensive administrative backend tools.</p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-green-400/10 text-green-400 border border-green-400/20">Node.js</span>
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-green-400/10 text-green-400 border border-green-400/20">MongoDB</span>
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-green-400/10 text-green-400 border border-green-400/20">Express</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-trigger reveal glass rounded-2xl overflow-hidden group cursor-pointer border border-white/5 hover:border-accent/40 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(56,189,248,0.15)] flex flex-col h-full" data-project="4" style="transition-delay: 100ms;">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-bgbase to-transparent z-10"></div>
+                        <img src="https://placehold.co/800x400/1e293b/94a3b8?text=Inventory+System" alt="Project Image" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 md:p-8 flex-grow flex flex-col relative z-20 -mt-12">
+                        <div class="flex justify-between items-end mb-4">
+                            <i class="fas fa-boxes text-3xl text-orange-400"></i>
+                            <i class="fas fa-arrow-up-right-from-square text-textmuted group-hover:text-accent transition-colors"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-textmain mb-3 group-hover:text-accent transition-colors">Cleaning Inventory System</h3>
+                        <p class="text-textmuted text-sm leading-relaxed mb-6 flex-grow">A full-stack Java Swing desktop app with a PostgreSQL backend, featuring secure role-based access and real-time custom Java2D analytics charts.</p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-orange-400/10 text-orange-400 border border-orange-400/20">Java</span>
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-orange-400/10 text-orange-400 border border-orange-400/20">PostgreSQL</span>
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-orange-400/10 text-orange-400 border border-orange-400/20">JDBC</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 (Full Width) -->
+                <div class="project-trigger reveal glass rounded-2xl overflow-hidden group cursor-pointer border border-white/5 hover:border-accent/40 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(56,189,248,0.15)] flex flex-col h-full md:col-span-2 md:flex-row" data-project="5">
+                    <div class="h-48 md:h-auto md:w-1/2 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-bgbase to-transparent z-10"></div>
+                        <img src="https://placehold.co/800x600/1e293b/94a3b8?text=Data+Analytics" alt="Project Image" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 md:p-10 flex-grow flex flex-col relative z-20 md:w-1/2 justify-center">
+                        <div class="flex justify-between items-end mb-4">
+                            <i class="fas fa-database text-3xl text-purple-400"></i>
+                            <i class="fas fa-arrow-up-right-from-square text-textmuted group-hover:text-accent transition-colors"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-textmain mb-3 group-hover:text-accent transition-colors">RetailX SA Analytics Solution</h3>
+                        <p class="text-textmuted text-sm leading-relaxed mb-6">An automated R Markdown and Quarto pipeline designed to extract, clean, and model complex retail datasets into an optimized Power BI star schema.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-purple-400/10 text-purple-400 border border-purple-400/20">R Markdown</span>
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-purple-400/10 text-purple-400 border border-purple-400/20">Quarto</span>
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-purple-400/10 text-purple-400 border border-purple-400/20">Data Modeling</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-32 border-t border-white/5 text-center">
+            <div class="reveal max-w-2xl mx-auto glass p-10 md:p-16 rounded-3xl relative overflow-hidden">
+                <!-- Background glow for card -->
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-1/2 bg-accent/10 blur-[50px] rounded-full z-0 pointer-events-none"></div>
+                
+                <div class="relative z-10">
+                    <h2 class="text-4xl md:text-5xl font-bold text-textmain mb-6">Get In Touch</h2>
+                    <p class="text-textmuted text-lg leading-relaxed mb-10">
+                        I am currently seeking internships and junior developer roles. My inbox is always open, whether you have an opportunity, a question, or just want to say hi!
+                    </p>
+                    
+                    <a href="mailto:robin_leigh.basson@outlook.com" class="inline-flex items-center justify-center bg-textmain text-bgbase font-bold py-4 px-10 rounded-full hover:bg-accent hover:text-white transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(56,189,248,0.4)] text-lg mb-10">
+                        Say Hello <i class="fas fa-paper-plane ml-3"></i>
+                    </a>
+
+                    <ul class="flex flex-col md:flex-row justify-center items-center gap-6 text-textmuted text-sm md:text-base">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-accent mr-3"></i> Cape Town, South Africa
+                        </li>
+                        <li class="hidden md:block text-white/20">•</li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt text-accent mr-3"></i> <a href="tel:+27824823437" class="hover:text-accent transition-colors">+27 82 482 3437</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <footer class="mt-20 text-center text-textmuted text-sm pb-10">
+                <p>Designed & Built by Robin-Leigh Basson.</p>
+            </footer>
+        </section>
+
     </div>
 
     <!-- Project Modal Overlay -->
-    <div id="project-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 md:p-12 pointer-events-none">
-        <!-- Backdrop -->
-        <div id="modal-backdrop" class="absolute inset-0 bg-base/90 backdrop-blur-sm opacity-0 transition-opacity duration-300 pointer-events-auto"></div>
+    <div id="project-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4 sm:p-6 pointer-events-none">
+        <div id="modal-backdrop" class="absolute inset-0 bg-bgbase/80 backdrop-blur-md opacity-0 transition-opacity duration-300 pointer-events-auto"></div>
         
-        <!-- Modal Content Box -->
-        <div id="modal-panel" class="relative w-full max-w-3xl bg-surface rounded-xl border border-textmain/10 p-6 md:p-10 shadow-2xl overflow-y-auto max-h-[90vh] opacity-0 translate-y-8 transition-all duration-300 pointer-events-auto">
-            <button id="close-modal" class="absolute top-4 right-4 md:top-6 md:right-6 text-textmuted hover:text-accent transition-colors" aria-label="Close modal">
-                <i class="fas fa-times text-2xl"></i>
+        <div id="modal-panel" class="relative w-full max-w-4xl glass border border-white/10 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col opacity-0 translate-y-8 transition-all duration-300 pointer-events-auto">
+            <button id="close-modal" class="absolute top-4 right-4 z-50 w-10 h-10 bg-bgbase/50 rounded-full flex items-center justify-center text-textmuted hover:text-white hover:bg-white/10 transition-colors backdrop-blur-md" aria-label="Close modal">
+                <i class="fas fa-times text-xl"></i>
             </button>
-            <div id="modal-body" class="space-y-6">
+            
+            <div id="modal-body" class="overflow-y-auto overflow-x-hidden flex-grow custom-scrollbar p-0">
                 <!-- Content Injected via JS -->
             </div>
         </div>
     </div>
 
-    <!-- Scripts -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             
-            // 1. Mouse Spotlight Effect
-            const spotlight = document.getElementById('spotlight');
-            document.addEventListener('mousemove', (e) => {
-                // Ensure spotlight follows the cursor smoothly
-                if (spotlight) {
-                    spotlight.style.background = `radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, rgba(249, 115, 22, 0.04), transparent 80%)`;
-                }
-            });
-
-            // 2. Page Navigation Logic (Single Page Application)
-            let isTransitioning = false;
-
-            function navigate(pageId) {
-                if (isTransitioning) return;
-                
-                const target = document.getElementById(pageId);
-                if (!target || (!target.classList.contains('hidden') && target.classList.contains('opacity-100'))) return;
-
-                isTransitioning = true;
-                
-                // Update URL quietly
-                history.pushState(null, null, `#${pageId}`);
-
-                const pages = document.querySelectorAll('.page-section');
-                const navLinks = document.querySelectorAll('.nav-link');
-
-                // Update Left Navigation UI
-                navLinks.forEach(link => {
-                    const indicator = link.querySelector('.nav-indicator');
-                    const text = link.querySelector('.nav-text');
-                    
-                    if (link.getAttribute('href') === `#${pageId}`) {
-                        indicator.classList.add('w-16', 'bg-accent');
-                        indicator.classList.remove('w-8', 'bg-textmuted');
-                        text.classList.add('text-textmain');
-                        text.classList.remove('text-textmuted');
-                    } else {
-                        indicator.classList.remove('w-16', 'bg-accent');
-                        indicator.classList.add('w-8', 'bg-textmuted');
-                        text.classList.remove('text-textmain');
-                        text.classList.add('text-textmuted');
-                    }
-                });
-
-                // Fade out current page
-                let activePage = null;
-                pages.forEach(page => {
-                    if (!page.classList.contains('hidden')) {
-                        activePage = page;
-                    }
-                });
-
-                if (activePage && activePage !== target) {
-                    activePage.classList.remove('opacity-100');
-                    activePage.classList.add('opacity-0');
-                    
-                    setTimeout(() => {
-                        activePage.classList.add('hidden');
-                        showNewPage(target);
-                    }, 300); // Matches Tailwind transition duration
-                } else {
-                    showNewPage(target);
-                }
-
-                function showNewPage(targetPage) {
-                    targetPage.classList.remove('hidden');
-                    // Small delay to allow 'display:block' to render before animating opacity
-                    setTimeout(() => {
-                        targetPage.classList.remove('opacity-0');
-                        targetPage.classList.add('opacity-100');
-                        isTransitioning = false;
-                        
-                        // Scroll to top of content on mobile devices
-                        if(window.innerWidth < 1024) {
-                            window.scrollTo({ top: 0, behavior: 'smooth' });
-                        }
-                    }, 50);
-                }
-            }
-
-            // Handle Nav Clicks natively via Javascript instead of anchor jumps
-            const navLinks = document.querySelectorAll('.nav-link');
-            navLinks.forEach(link => {
-                link.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    const targetId = link.getAttribute('href').substring(1);
-                    navigate(targetId);
-                });
-            });
-
-            // Initialize router on first load
-            const hash = window.location.hash.replace('#', '') || 'about';
+            // 1. Scroll Reveal Animation
+            const revealElements = document.querySelectorAll('.reveal');
             
-            // Set initial UI state immediately without animation lag
-            document.querySelectorAll('.page-section').forEach(page => {
-                if(page.id === hash) {
-                    page.classList.remove('hidden', 'opacity-0');
-                    page.classList.add('opacity-100');
-                } else {
-                    page.classList.add('hidden', 'opacity-0');
-                    page.classList.remove('opacity-100');
-                }
-            });
-            
-            // Trigger nav update to set active bar
-            navigate(hash);
+            const revealOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
 
-            // 3. Project Modal Logic
-            // (You can easily add new projects here by creating a new ID block)
+            const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Only animate once
+                });
+            }, revealOptions);
+
+            revealElements.forEach(el => {
+                revealOnScroll.observe(el);
+            });
+
+            // Trigger the hero section immediately on load
+            setTimeout(() => {
+                document.querySelector('#home .reveal')?.classList.add('active');
+            }, 100);
+
+            // 2. Project Data
             const projectData = {
                 '1': {
                     title: 'Student Risk Analytics Web Portal',
-                    image: 'https://placehold.co/800x450/24211E/A8A29E?text=Student+Risk+Analytics',
-                    description: '<ul class="list-disc pl-5 space-y-2"><li>Engineered a secure web application providing distinct, role-based views (such as a Lecturer Dashboard) to monitor user success and risk metrics.</li><li>Integrated interactive Power BI dashboards within a React framework to deliver dynamic data visualizations.</li><li>Developed robust JavaScript logic to handle data flow between the frontend interface and embedded analytics tools.</li><li>Deployed the application via Vercel, ensuring high availability and responsive performance.</li></ul>',
+                    subtitle: 'INL-3781 Final Project',
+                    image: 'https://placehold.co/1200x600/1e293b/94a3b8?text=Risk+Analytics+Portal',
+                    description: '<ul class="list-disc pl-5 space-y-3 mt-4 text-textmuted leading-relaxed"><li>Engineered a secure web application providing distinct, role-based views (such as a Lecturer Dashboard) to monitor user success and risk metrics.</li><li>Integrated interactive Power BI dashboards within a React framework to deliver dynamic data visualizations.</li><li>Developed robust JavaScript logic to handle data flow between the frontend interface and embedded analytics tools.</li><li>Deployed the application via Vercel, ensuring high availability and responsive performance.</li></ul>',
                     tech: ['React', 'JavaScript', 'Power BI', 'Vercel'],
-                    liveUrl: '#',
                     githubUrl: 'https://github.com/Robin-LeighBasson-source'
                 },
                 '2': {
                     title: 'Student Management System',
-                    image: 'https://placehold.co/800x450/24211E/A8A29E?text=Student+Management+System',
-                    description: '<ul class="list-disc pl-5 space-y-2"><li>Built a system to manage student records, marks, and performance.</li><li>Implemented full Create, Read, Update, Delete (CRUD) functionality.</li><li>Applied strict object-oriented programming principles for maintainable code.</li><li>Used structured data storage solutions to ensure data integrity.</li></ul>',
+                    subtitle: 'Full CRUD Application',
+                    image: 'https://placehold.co/1200x600/1e293b/94a3b8?text=Student+Management+System',
+                    description: '<ul class="list-disc pl-5 space-y-3 mt-4 text-textmuted leading-relaxed"><li>Built a system to manage student records, marks, and performance</li><li>Implemented Create, Read, Update, Delete (CRUD) functionality</li><li>Applied object-oriented programming principles</li><li>Used structured data storage (e.g., files or database)</li></ul>',
                     tech: ['OOP', 'CRUD Architecture', 'Database Management'],
-                    liveUrl: '#',
                     githubUrl: 'https://github.com/Robin-LeighBasson-source'
                 },
                 '3': {
                     title: 'Smart Events Management System',
-                    image: 'https://placehold.co/800x450/24211E/A8A29E?text=Smart+Events',
-                    description: '<p>A modern, full-stack web application for event management. This system allows users to seamlessly browse, book, and manage events while providing administrators with comprehensive backend event management tools and dashboards.</p>',
+                    subtitle: 'Full-Stack Web App',
+                    image: 'https://placehold.co/1200x600/1e293b/94a3b8?text=Smart+Events',
+                    description: '<p class="mt-4 text-textmuted leading-relaxed">A modern, full-stack web application for event management, built with Node.js, Express, MongoDB, and EJS. This system allows users to browse, book, and manage events while providing administrators with comprehensive event management tools.</p>',
                     tech: ['Node.js', 'Express', 'MongoDB', 'EJS'],
-                    liveUrl: '#',
                     githubUrl: 'https://github.com/Robin-LeighBasson-source'
                 },
                 '4': {
                     title: 'Cleaning Inventory System',
-                    image: 'https://placehold.co/800x450/24211E/A8A29E?text=Inventory+System',
-                    description: '<ul class="list-disc pl-5 space-y-2"><li><strong>Inventory Management:</strong> Developed a full-stack Java Swing desktop app with a PostgreSQL backend, utilizing a three-tier (Model-DAO-Service) architecture.</li><li><strong>Secure Authentication:</strong> Implemented role-based access control (RBAC) and secure credential handling via salted SHA-256 hashing.</li><li><strong>Data Visualization:</strong> Built a native Java2D charting engine for real-time analytics (donut charts/issuance trends) without third-party dependencies.</li><li><strong>Data Integrity:</strong> Enforced ACID-compliant transactions via JDBC.</li><li><strong>UX/UI Optimization:</strong> Streamlined user experience with custom toast notifications and custom keyboard-driven navigation.</li></ul>',
-                    tech: ['Java Swing', 'PostgreSQL', 'JDBC', 'Java2D'],
-                    liveUrl: '#',
+                    subtitle: 'Desktop Application',
+                    image: 'https://placehold.co/1200x600/1e293b/94a3b8?text=Inventory+System',
+                    description: '<ul class="list-disc pl-5 space-y-3 mt-4 text-textmuted leading-relaxed"><li><strong>Inventory Management System:</strong> Developed a full-stack Java Swing desktop application with a PostgreSQL backend, utilizing a three-tier (Model-DAO-Service) architecture.</li><li><strong>Secure Authentication:</strong> Implemented role-based access control (RBAC) and secure credential handling via salted SHA-256 hashing.</li><li><strong>Custom Data Visualization:</strong> Built native Java2D charting engine for real-time analytics (donut charts/issuance trends) without third-party dependencies.</li><li><strong>Data Integrity:</strong> Enforced ACID-compliant transactions via JDBC to manage critical inventory issuance and return workflows.</li><li><strong>UX/UI Optimization:</strong> Streamlined user experience with custom toast notifications, global exception handling, and custom keyboard-driven navigation.</li></ul>',
+                    tech: ['Java Swing', 'PostgreSQL', 'JDBC', 'Java2D', 'Security (SHA-256)'],
                     githubUrl: 'https://github.com/Robin-LeighBasson-source'
                 },
                 '5': {
                     title: 'RetailX SA Analytics Solution',
-                    image: 'https://placehold.co/800x450/24211E/A8A29E?text=Data+Engineering',
-                    description: '<p class="mb-2 italic text-accent">Role: Data Engineer (Academic Project) | Feb 2026</p><ul class="list-disc pl-5 space-y-2"><li><strong>Data Integration:</strong> Built an automated R Markdown and Quarto pipeline to extract, merge, and clean five complex retail datasets.</li><li><strong>Data Quality:</strong> Executed comprehensive cleaning procedures to resolve missing values, outliers, and inconsistencies.</li><li><strong>Feature Engineering:</strong> Derived business-critical metrics, including customer lifetime value and tenure groups.</li><li><strong>Data Modeling:</strong> Designed and documented a robust Power BI star schema utilizing optimized fact and dimension tables.</li></ul>',
+                    subtitle: 'Data Engineer (Academic Project) | Feb 2026',
+                    image: 'https://placehold.co/1200x600/1e293b/94a3b8?text=Retail+Data+Analytics',
+                    description: '<ul class="list-disc pl-5 space-y-3 mt-4 text-textmuted leading-relaxed"><li><strong>Data Integration:</strong> Built an automated R Markdown and Quarto pipeline to extract, merge, and clean five complex retail datasets.</li><li><strong>Data Quality:</strong> Executed comprehensive cleaning procedures to resolve missing values, outliers, and inconsistencies.</li><li><strong>Feature Engineering:</strong> Derived business-critical metrics, including customer lifetime value and tenure groups.</li><li><strong>Data Modeling:</strong> Designed and documented a robust Power BI star schema utilizing optimized fact and dimension tables.</li></ul>',
                     tech: ['R Markdown', 'Quarto', 'Power BI', 'Data Modeling'],
-                    liveUrl: '#',
                     githubUrl: 'https://github.com/Robin-LeighBasson-source'
                 }
             };
 
+            // 3. Modal Logic
             const modal = document.getElementById('project-modal');
             const backdrop = document.getElementById('modal-backdrop');
             const panel = document.getElementById('modal-panel');
@@ -418,70 +422,60 @@
                 const data = projectData[id];
                 if(!data) return;
 
-                const techBadges = data.tech.map(t => `<li class="mr-1.5 mt-2"><div class="flex items-center rounded-full bg-accent/10 px-3 py-1 text-xs font-bold leading-5 text-accent">${t}</div></li>`).join('');
+                const techBadges = data.tech.map(t => `<span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/5 border border-white/10 text-white">${t}</span>`).join('');
 
-                // Inject data into modal
                 modalBody.innerHTML = `
-                    <img src="${data.image}" alt="${data.title}" class="w-full rounded-lg border border-textmain/10 mb-6">
-                    <h3 class="text-2xl sm:text-3xl font-bold text-textmain">${data.title}</h3>
-                    <div class="text-textmuted leading-relaxed text-sm sm:text-base mt-4">
-                        ${data.description}
+                    <div class="h-64 sm:h-80 w-full relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-bgbase to-transparent z-10"></div>
+                        <img src="${data.image}" alt="${data.title}" class="w-full h-full object-cover">
                     </div>
-                    <h4 class="text-sm font-bold uppercase tracking-wide text-textmain mt-8">Technologies</h4>
-                    <ul class="flex flex-wrap mt-2 mb-8" aria-label="Technologies used">
-                        ${techBadges}
-                    </ul>
-                    <div class="flex flex-wrap gap-4 pt-6 border-t border-textmain/10">
-                        <a href="${data.liveUrl}" target="_blank" class="inline-flex items-center justify-center bg-accent text-white font-bold py-2.5 px-6 rounded hover:bg-accent/90 transition duration-300 shadow-lg shadow-accent/20">Live Demo <i class="fas fa-external-link-alt ml-2 text-sm"></i></a>
-                        <a href="${data.githubUrl}" target="_blank" class="inline-flex items-center justify-center bg-transparent border border-textmain/30 text-textmain font-bold py-2.5 px-6 rounded hover:bg-textmain/10 transition duration-300">View Source <i class="fab fa-github ml-2 text-lg"></i></a>
+                    <div class="p-6 sm:p-10 relative z-20 -mt-20">
+                        <p class="text-accent font-bold tracking-widest uppercase text-xs mb-2">${data.subtitle}</p>
+                        <h3 class="text-3xl sm:text-4xl font-bold text-white mb-6">${data.title}</h3>
+                        
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            ${techBadges}
+                        </div>
+                        
+                        <div class="prose prose-invert max-w-none">
+                            ${data.description}
+                        </div>
+                        
+                        <div class="mt-10 pt-8 border-t border-white/10">
+                            <a href="${data.githubUrl}" target="_blank" class="inline-flex items-center justify-center bg-white text-bgbase font-bold py-3 px-6 rounded-lg hover:bg-gray-200 transition duration-300">
+                                <i class="fab fa-github mr-2 text-lg"></i> View Source Code
+                            </a>
+                        </div>
                     </div>
                 `;
 
-                // Show modal with animation
                 modal.classList.remove('hidden');
-                
-                // Force browser reflow to enable transition
-                void modal.offsetWidth;
+                void modal.offsetWidth; // Reflow
                 
                 backdrop.classList.remove('opacity-0');
-                backdrop.classList.add('opacity-100');
-                
                 panel.classList.remove('opacity-0', 'translate-y-8');
-                panel.classList.add('opacity-100', 'translate-y-0');
-                
-                document.body.style.overflow = 'hidden'; // Prevent scrolling of background page
+                document.body.style.overflow = 'hidden';
             }
 
             function closeModal() {
-                // Hide modal with animation
-                backdrop.classList.remove('opacity-100');
                 backdrop.classList.add('opacity-0');
-                
-                panel.classList.remove('opacity-100', 'translate-y-0');
                 panel.classList.add('opacity-0', 'translate-y-8');
 
                 setTimeout(() => {
                     modal.classList.add('hidden');
-                    document.body.style.overflow = ''; // Restore scrolling
+                    document.body.style.overflow = '';
                 }, 300);
             }
 
-            // Bind click events to project cards
             document.querySelectorAll('.project-trigger').forEach(trigger => {
-                trigger.addEventListener('click', () => {
-                    openModal(trigger.dataset.project);
-                });
+                trigger.addEventListener('click', () => openModal(trigger.dataset.project));
             });
 
-            // Bind close events
             document.getElementById('close-modal').addEventListener('click', closeModal);
             backdrop.addEventListener('click', closeModal);
             
-            // Close on Escape key
             document.addEventListener('keydown', (e) => {
-                if(e.key === 'Escape' && !modal.classList.contains('hidden')) {
-                    closeModal();
-                }
+                if(e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
             });
 
         });
